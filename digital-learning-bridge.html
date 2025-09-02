@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Digital Learning Bridge</title>
+  <style>
+    /* Reset and base */
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #e6f0e9;
+      color: #0b1a5b;
+      line-height: 1.5;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem 3rem;
+    }
+
+    /* Navbar */
+    nav {
+      background: #f7faf7;
+      border-bottom: 1px solid #d9e6d9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #0b1a5b;
+    }
+    .nav-logo svg {
+      width: 32px;
+      height: 32px;
+      fill: #1f6e2e;
+    }
+    .nav-logo small {
+      display: block;
+      font-weight: 400;
+      font-size: 0.75rem;
+      color: #3a5a99;
+      margin-top: -4px;
+    }
+    .nav-center {
+      display: flex;
+      gap: 0.75rem;
+      background: #fff;
+      border-radius: 0.5rem;
+      box-shadow: 0 0 6px rgb(0 0 0 / 0.05);
+      padding: 0.25rem 0.5rem;
+      align-items: center;
+    }
+    .nav-center button {
+      background: transparent;
+      color: #0b1a5b;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    .nav-center button svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+    .nav-center button.selected,
+    .nav-center button:hover {
+      background: #1f6e2e;
+      color: #fff;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .language-btn {
+      background: #d9f0d9;
+      color: #1f6e2e;
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      border: none;
+    }
+    .language-btn svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    /* Content sections */
+    section.content-section {
+      display: none;
+      padding: 2rem 0;
+    }
+    section.content-section.active {
+      display: block;
+    }
+
+    /* Common headings */
+    h1, h2, h3, h4 {
+      margin-top: 0;
+      color: #0b1a5b;
+    }
+    h1 {
+      font-size: 2rem;
+      font-weight: 900;
+      margin-bottom: 0.25rem;
+    }
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+    p {
+      margin-top: 0;
+      margin-bottom: 1rem;
+      color: #3a5a99;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      border: none;
+      transition: background-color 0.3s ease;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .btn-primary {
+      background-color: #1f6e2e;
+      color: white;
+    }
+    .btn-primary:hover {
+      background-color: #145214;
+    }
+    .btn-secondary {
+      background-color: #f9b56a;
+      color: #7a4a00;
+    }
+    .btn-secondary:hover {
+      background-color: #d18a2a;
+    }
+    .btn-outline {
+      background-color: transparent;
+      border: 2px solid #1f6e2e;
+      color: #1f6e2e;
+    }
+    .btn-outline:hover {
+      background-color: #1f6e2e;
+      color: white;
+    }
+
+    /* Cards */
+    .card {
+      background: white;
+      border-radius: 0.75rem;
+      box-shadow: 0 0 10px rgb(0 0 0 / 0.05);
+      padding: 1rem 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .card.flex-row {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+    .card .icon {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      background: #d9f0d9;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1f6e2e;
+      font-size: 1.5rem;
+    }
+    .card .icon.orange {
+      background: #f9e5c9;
+      color: #d18a2a;
+    }
+    .card .icon.blue {
+      background: #d9e6f7;
+      color: #3a5a99;
+    }
+    .card .icon.purple {
+      background: #e0e3f7;
+      color: #4a4a99;
+    }
+    .card .card-content {
+      flex-grow: 1;
+    }
+    .card .card-content h3 {
+      margin-bottom: 0.25rem;
+    }
+    .card .card-content p {
+      margin-bottom: 0;
+      font-size: 0.9rem;
+      color: #3a5a99;
+    }
+
+    /* Grid layouts */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1rem;
+    }
+
+    /* Footer */
+    footer {
+      background: #e6f0fa;
+      border-top: 1px solid #d9e6f7;
+      padding: 2rem 1rem 1rem;
+      font-size: 0.85rem;
+      color: #3a5a99;
+    }
+    footer .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: space-between;
+    }
+    footer .footer-section {
+      flex: 1 1 200px;
+      min-width: 200px;
+    }
+    footer .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      color: #0b1a5b;
+      margin-bottom: 0.5rem;
+    }
+    footer .footer-logo svg {
+      width: 24px;
+      height: 24px;
+      fill: #1f6e2e;
+    }
+    footer .footer-links a {
+      display: block;
+      margin-bottom: 0.25rem;
+      color: #0b1a5b;
+      font-weight: 600;
+    }
+    footer .footer-contact p {
+      margin: 0.25rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+    }
+    footer .footer-contact svg {
+      width: 16px;
+      height: 16px;
+      fill: #0b1a5b;
+    }
+    footer .footer-bottom {
+      border-top: 1px solid #d9e6f7;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: #3a5a99;
+    }
+    footer .footer-bottom a {
+      color: #3a5a99;
+      margin-left: 1rem;
+    }
+
+    /* Form styles */
+    form label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+      font-size: 0.9rem;
+      color: #0b1a5b;
+    }
+    form input[type="text"],
+    form input[type="email"],
+    form textarea {
+      width: 100%;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.5rem;
+      border: 1px solid #d9e6d9;
+      background: #d9f0d9;
+      font-size: 0.9rem;
+      color: #0b1a5b;
+      resize: vertical;
+      margin-bottom: 1rem;
+      font-family: inherit;
+    }
+    form textarea {
+      min-height: 80px;
+    }
+    form button[type="submit"] {
+      width: 100%;
+      background-color: #1f6e2e;
+      color: white;
+      font-weight: 700;
+      padding: 0.75rem;
+      border-radius: 0.5rem;
+      border: none;
+      font-size: 1rem;
+      transition: background-color 0.3s ease;
+    }
+    form button[type="submit"]:hover {
+      background-color: #145214;
+    }
+
+    /* Utility classes */
+    .text-center {
+      text-align: center;
+    }
+    .mb-1 {
+      margin-bottom: 1rem;
+    }
+    .mb-2 {
+      margin-bottom: 2rem;
+    }
+    .mb-3 {
+      margin-bottom: 3rem;
+    }
+    .green-text {
+      color: #1f6e2e;
+      font-weight: 700;
+    }
+    .orange-text {
+      color: #d18a2a;
+      font-weight: 700;
+    }
+    .blue-text {
+      color: #3a5a99;
+      font-weight: 700;
+    }
+    .highlight-border-left {
+      border-left: 4px solid #1f6e2e;
+      padding-left: 1rem;
+    }
+    .highlight-border-left-orange {
+      border-left: 4px solid #d18a2a;
+      padding-left: 1rem;
+    }
+
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-left">
+      <div class="nav-logo" aria-label="Digital Learning Bridge logo">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16v16H4z"/></svg>
+        <div>
+          Digital Learning Bridge
+          <small>Siksha Setu</small>
+        </div>
+      </div>
+    </div>
+    <div class="nav-center" role="navigation" aria-label="Main navigation">
+      <button class="nav-btn selected" data-target="home" aria-current="page" aria-label="Home">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#1f6e2e" class="w-6 h-6" width="18" height="18" aria-hidden="true" focusable="false">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+        </svg>
+        Home
+      </button>
+      <button class="nav-btn" data-target="login" aria-label="Login">
+        <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="arcs">
+          <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M13.8 12H3"/>
+        </svg>
+        Login
+      </button>
+      <button class="nav-btn" data-target="about" aria-label="About Us">
+        <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+        About Us
+      </button>
+      <button class="nav-btn" data-target="help" aria-label="Help">
+        <img src="login-svgrepo-com.svg" alt="" width="18" height="18" aria-hidden="true" focusable="false"/>
+        Help
+      </button>
+      <button class="nav-btn" data-target="contact" aria-label="Contact Us">
+        <img src="login-svgrepo-com.svg" alt="" width="18" height="18" aria-hidden="true" focusable="false"/>
+        Contact Us
+      </button>
+    </div>
+    <div class="nav-right">
+      <button class="language-btn" aria-label="Select Language">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 100 20 10 10 0 000-20z"/></svg>
+        English
+      </button>
+    </div>
+  </nav>
+
+  <main class="container" role="main">
+    <!-- Home Section -->
+    <section id="home" class="content-section active" aria-label="Home page content">
+      <h1 class="text-center mb-1">Digital Learning Bridge</h1>
+      <p class="text-center mb-3">Siksha Setu - शिक्षा सेतु - ਸਿੱਖਿਆ ਸੇਤੁ<br />Empowering rural students in Punjab with cutting-edge digital education tools. Breaking barriers, building futures, one click at a time.</p>
+      <div class="text-center mb-3">
+        <button class="btn btn-primary">Get Started Today ></button>
+        <button class="btn btn-secondary">Watch Demo</button>
+      </div>
+      <div class="grid-4 mb-3">
+        <div class="card highlight-border-left">
+          <div class="icon">🏫</div>
+          <h3>25+<br /><small>Schools Connected</small></h3>
+        </div>
+        <div class="card highlight-border-left">
+          <div class="icon">🎓</div>
+          <h3>1000+<br /><small>Students Active</small></h3>
+        </div>
+        <div class="card highlight-border-left">
+          <div class="icon">👩‍🏫</div>
+          <h3>150+<br /><small>Teachers Trained</small></h3>
+        </div>
+        <div class="card highlight-border-left">
+          <div class="icon">📚</div>
+          <h3>200+<br /><small>Courses Available</small></h3>
+        </div>
+      </div>
+      <section class="card mb-3" style="background:#e6f0fa;">
+        <h2 class="text-center mb-1">Why Choose Digital Learning Bridge?</h2>
+        <p class="text-center mb-3">Our platform is specifically designed for the unique challenges of rural education in Punjab</p>
+        <div class="grid-3">
+          <div class="card flex-row" style="background:#d9f0d9;">
+            <div class="icon">📶</div>
+            <div class="card-content">
+              <h3>Offline Learning</h3>
+              <p>Learn without internet connection</p>
+            </div>
+          </div>
+          <div class="card flex-row" style="background:#f9e5c9;">
+            <div class="icon orange">📱</div>
+            <div class="card-content">
+              <h3>Simple Interface</h3>
+              <p>Easy to use for all ages</p>
+            </div>
+          </div>
+          <div class="card flex-row" style="background:#d9e6f7;">
+            <div class="icon blue">🌐</div>
+            <div class="card-content">
+              <h3>Local Language</h3>
+              <p>Education in local language</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="mb-3">
+        <h2 class="text-center mb-1">Latest News & Updates</h2>
+        <div class="grid-3">
+          <div class="card" style="border-left: 4px solid #f9b56a;">
+            <p><small>Dec 15, 2024</small></p>
+            <h3>New Digital Literacy Program Launched</h3>
+            <p>Punjab Education Department launches comprehensive digital literacy training for rural teachers.</p>
+          </div>
+          <div class="card" style="border-left: 4px solid #1f6e2e;">
+            <p><small>Dec 10, 2024</small></p>
+            <h3>Mobile App Now Available</h3>
+            <p>Download our mobile app for Android devices to access learning materials offline.</p>
+          </div>
+          <div class="card" style="border-left: 4px solid #f9b56a;">
+            <p><small>Dec 5, 2024</small></p>
+            <h3>Partnership with Microsoft Education</h3>
+            <p>Collaboration brings advanced learning tools to rural Punjab schools.</p>
+          </div>
+        </div>
+      </section>
+      <section class="card" style="background:#c9d9d9;">
+        <h2 class="text-center mb-1">Ready to Transform Education?</h2>
+        <p class="text-center mb-3">Join thousands of students, teachers, and parents who are already benefiting from our digital learning platform.</p>
+        <div class="text-center" style="display:flex; justify-content:center; gap:1rem;">
+          <button class="btn btn-secondary">Get Support</button>
+          <button class="btn btn-outline">Contact Us</button>
+          <button class="btn btn-primary">Learn More</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- Login Section -->
+    <section id="login" class="content-section" aria-label="Login page content">
+      <h1 class="text-center mb-1">Choose Your Login Portal</h1>
+      <p class="text-center mb-3">Select your role to access the appropriate learning dashboard</p>
+      <div class="grid-4 mb-3">
+        <div class="card text-center">
+          <div class="icon">📚</div>
+          <h3>Student</h3>
+          <p>Learn with fun and interactive lessons</p>
+          <div style="margin-top: 1rem;">
+            <a href="student-login.html" class="btn btn-secondary">Sign In / साइन इन / ਸਾਈਨ ਇਨ</a>
+          </div>
+        </div>
+        <div class="card text-center">
+          <div class="icon">👩‍🏫</div>
+          <h3>Teacher</h3>
+          <p>Track student progress and create lesson plans</p>
+          <div style="margin-top: 1rem;">
+            <a href="teacher-login.html" class="btn btn-secondary">Sign In / साइन इन / ਸਾਈਨ ਇਨ</a>
+          </div>
+        </div>
+        <div class="card text-center">
+          <div class="icon">❤️</div>
+          <h3>Parent</h3>
+          <p>Be part of your child's learning journey</p>
+          <div style="margin-top: 1rem;">
+            <a href="parent-login.html" class="btn btn-secondary">Sign In / साइन इन / ਸਾਈਨ ਇਨ</a>
+          </div>
+        </div>
+        <div class="card text-center">
+          <div class="icon">⚙️</div>
+          <h3>Administrator</h3>
+          <p>Manage school's digital infrastructure</p>
+        <div style="margin-top: 1rem;">
+          <a href="administrator-login.html" class="btn btn-secondary">Sign In / साइन इन / ਸਾਈਨ ਇਨ</a>
+        </div>
+      </div>
+      </div>
+      <section class="card" style="background:#d9f0d9;">
+        <h2 class="text-center mb-1">Demo Platform</h2>
+        <p class="text-center mb-3">This is a demonstration platform for the digital learning system. Use the login credentials provided on each login page to explore different user roles.</p>
+        <div class="grid-3">
+          <div class="card" style="background:#f9e5c9;">
+            <h3>Students</h3>
+            <p>Simple email + password login with persistent sessions</p>
+          </div>
+          <div class="card" style="background:#d9f0d9;">
+            <h3>Teachers & Admins</h3>
+            <p>Enhanced security with OTP verification</p>
+          </div>
+          <div class="card" style="background:#e0e3f7;">
+            <h3>Parents</h3>
+            <p>Student ID verification to ensure secure access</p>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="content-section" aria-label="About Us page content">
+      <h1 class="text-center mb-1">About Digital Learning Bridge</h1>
+      <p class="text-center mb-3">Empowering rural education through digital innovation</p>
+      <div class="grid-2 mb-3">
+        <div class="card highlight-border-left">
+          <h3>Our Mission</h3>
+          <p>To bridge the digital divide in rural Punjab by providing quality educational resources, digital literacy training, and modern learning tools to students, teachers, and parents in underserved communities.</p>
+        </div>
+        <div class="card highlight-border-left-orange">
+          <h3>Our Vision</h3>
+          <p>To create an inclusive digital education ecosystem where every rural student has equal access to quality learning opportunities, preparing them for success in the modern world.</p>
+        </div>
+      </div>
+      <section class="card mb-3" style="background:#e6f0fa;">
+        <h2 class="text-center mb-1">What Makes Us Different</h2>
+        <div class="grid-3">
+          <div class="card flex-row" style="background:#d9f0d9;">
+            <div class="icon">📶</div>
+            <div class="card-content">
+              <h3>Offline First</h3>
+              <p>Works seamlessly even without internet connectivity</p>
+            </div>
+          </div>
+          <div class="card flex-row" style="background:#f9e5c9;">
+            <div class="icon orange">🌐</div>
+            <div class="card-content">
+              <h3>Multi-Language</h3>
+              <p>Available in English, Hindi, and Punjabi</p>
+            </div>
+          </div>
+          <div class="card flex-row" style="background:#e0e3f7;">
+            <div class="icon blue">📱</div>
+            <div class="card-content">
+              <h3>Low-End Friendly</h3>
+              <p>Optimized for basic smartphones and poor connectivity</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="mb-3">
+        <h2 class="text-center mb-1">Our Impact</h2>
+        <div class="grid-4">
+          <div class="text-center green-text">
+            <h3>25+</h3>
+            <p>Schools Connected</p>
+          </div>
+          <div class="text-center orange-text">
+            <h3>1000+</h3>
+            <p>Students Benefited</p>
+          </div>
+          <div class="text-center blue-text">
+            <h3>150+</h3>
+            <p>Teachers Trained</p>
+          </div>
+          <div class="text-center green-text">
+            <h3>98%</h3>
+            <p>User Satisfaction</p>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- Help Section -->
+    <section id="help" class="content-section" aria-label="Help page content">
+      <h1 class="text-center mb-1">Help & Support</h1>
+      <p class="text-center mb-3">Find answers to common questions and get the help you need</p>
+      <div class="grid-2 mb-3">
+        <div class="card" style="background:#e6f0fa;">
+          <h3>How do I access the platform offline?</h3>
+          <p>Once you visit the platform with internet, it automatically downloads for offline use. You can access lessons, submit assignments, and track progress without internet.</p>
+        </div>
+        <div class="card" style="background:#e6f0fa;">
+          <h3>What devices are supported?</h3>
+          <p>The platform works on any smartphone, tablet, or computer with a web browser. It's optimized for low-end Android devices and works on basic smartphones.</p>
+        </div>
+        <div class="card" style="background:#e6f0fa;">
+          <h3>How do I change the language?</h3>
+          <p>Click the language selector in the top-right corner to switch between English, Hindi, and Punjabi. Your preference is saved automatically.</p>
+        </div>
+        <div class="card" style="background:#e6f0fa;">
+          <h3>Who can I contact for technical issues?</h3>
+          <p>Contact your school administrator or use the contact form. For urgent issues, call the support helpline during school hours.</p>
+        </div>
+      </div>
+      <section class="card" style="background:#d9f0d9;">
+        <h2 class="text-center mb-1">Quick Help Links</h2>
+        <div class="grid-3">
+          <a href="#" class="btn btn-outline" style="display:flex; align-items:center; gap:0.5rem;">
+            <span>📖</span> User Manual
+          </a>
+          <a href="#" class="btn btn-outline" style="display:flex; align-items:center; gap:0.5rem;">
+            <span>👩‍🏫</span> Teacher Guidelines
+          </a>
+          <a href="#" class="btn btn-outline" style="display:flex; align-items:center; gap:0.5rem;">
+            <span>⚙️</span> Technical Guide
+          </a>
+        </div>
+      </section>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="content-section" aria-label="Contact Us page content">
+      <h1 class="text-center mb-1">Contact Us</h1>
+      <p class="text-center mb-3">Get in touch with our team for support and inquiries</p>
+      <div class="grid-2">
+        <div>
+          <h3>Get In Touch</h3>
+          <p><strong>Address</strong><br />
+            Punjab Education Department<br />
+            Nabha District Office<br />
+            Punjab, India
+          </p>
+          <p><strong>Phone</strong><br />
+            +91-XXXX-XXXXXX<br />
+            <small>Available Mon-Fri, 9 AM - 5 PM</small>
+          </p>
+          <p><strong>Email</strong><br />
+            support@digitallearningbridge.edu<br />
+            <small>We'll respond within 24 hours</small>
+          </p>
+          <p><strong>Office Hours</strong><br />
+            Monday - Friday: 9:00 AM - 5:00 PM<br />
+            Saturday: 9:00 AM - 1:00 PM<br />
+            Sunday: Closed
+          </p>
+        </div>
+        <div>
+          <h3>Send us a Message</h3>
+          <form id="contactForm" aria-label="Contact form">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your full name" required />
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="your.email@example.com" required />
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="How can we help you?" required></textarea>
+            <button type="submit">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-section">
+        <div class="footer-logo" aria-label="Digital Learning Bridge logo">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16v16H4z"/></svg>
+          <div>
+            Digital Learning Bridge<br />
+            <small>Siksha Setu</small>
+          </div>
+        </div>
+        <p>A digital learning platform designed for rural schools in Punjab.</p>
+      </div>
+      <div class="footer-section footer-links" aria-label="Quick Access links">
+        <h4>Quick Access</h4>
+        <a href="#">Teachers</a>
+        <a href="#">Students</a>
+        <a href="#">Parents</a>
+      </div>
+      <div class="footer-section footer-contact" aria-label="Contact Support information">
+        <h4>Contact Support</h4>
+        <p><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.11-.21 11.36 11.36 0 003.55.57 1 1 0 011 1v3.5a1 1 0 01-1 1A16 16 0 014 6a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.55 1 1 0 01-.21 1.11l-2.24 2.13z"/></svg> +91-XXXX-XXXXXX</p>
+        <p><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16v16H4z"/></svg> support@sikhsasetu.gov.in</p>
+        <p><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 100 20 10 10 0 000-20z"/></svg> Nabha District</p>
+        <button class="btn btn-primary" style="margin-top: 1rem;">Help Center</button>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2024 Punjab Education Department. All rights reserved.</div>
+      <div>
+        <a href="#">Privacy Policy</a> •
+        <a href="#">Terms of Service</a> •
+        <a href="#">Accessibility</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Navbar button click handler
+    const navButtons = document.querySelectorAll('.nav-btn');
+    const sections = document.querySelectorAll('.content-section');
+
+    navButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        // Remove selected class from all buttons
+        navButtons.forEach(btn => {
+          btn.classList.remove('selected');
+          btn.setAttribute('aria-current', 'false');
+        });
+        // Add selected class to clicked button
+        button.classList.add('selected');
+        button.setAttribute('aria-current', 'page');
+
+        // Show corresponding section, hide others
+        const target = button.getAttribute('data-target');
+        sections.forEach(section => {
+          if (section.id === target) {
+            section.classList.add('active');
+          } else {
+            section.classList.remove('active');
+          }
+        });
+      });
+    });
+
+    // Contact form submit handler (dummy)
+    const contactForm = document.getElementById('contactForm');
+    contactForm.addEventListener('submit', e => {
+      e.preventDefault();
+      alert('Message sent! Thank you for contacting us.');
+      contactForm.reset();
+    });
+  </script>
+</body>
+</html>
